@@ -4,8 +4,8 @@ FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e
 # Apply targeted security updates to packages already in the pinned Debian base.
 RUN apt-get update \
     && apt-get install -y --only-upgrade --no-install-recommends \
-        libc-bin libc6 libpcre2-8-0 libssl3t64 libzstd1 \
-        openssl openssl-provider-legacy zlib1g \
+        libc-bin libc6 libpcre2-8-0 libssl3t64 libzstd1 login.defs \
+        openssl openssl-provider-legacy passwd zlib1g \
     && rm -rf /var/lib/apt/lists/*
 
 # Security: dedicated non-root user (best practice 2026)
