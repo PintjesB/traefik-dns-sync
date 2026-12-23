@@ -1,7 +1,7 @@
 name: Sync Renovate labels
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, edited]
 
 permissions: {}
@@ -11,4 +11,4 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-    uses: PintjesB/github-runners/.github/workflows/_sync-renovate-merge-labels.yml@4f9b39a46ff4dd539e6aef385c175137c678651a # main
+    uses: PintjesB/github-runners/.github/workflows/_sync-renovate-merge-labels.yml@1138dea737e5c536035d7fad419037eb46fc6cbf # main
