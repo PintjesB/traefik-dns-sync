@@ -87,7 +87,8 @@ jobs:
           const { applyPackageRules } = await load('util/package-rules/index.js');
           const { resolveConfigPresets } = await load('config/presets/index.js');
           const raw = JSON.parse(fs.readFileSync('renovate.json', 'utf8'));
-          assert.deepEqual(raw.automergeSchedule, ['* 3-4 * * *']);
+          assert.deepEqual(raw.automergeSchedule, ['at any time']);
+          assert.equal(raw.rebaseWhen, 'auto');
           assert.equal(raw.timezone, 'Europe/Brussels');
           assert.equal(raw.prHourlyLimit, 6);
           assert.equal(raw.prConcurrentLimit, 12);
