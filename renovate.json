@@ -6,8 +6,8 @@
     "helpers:pinGitHubActionDigests"
   ],
   "timezone": "Europe/Brussels",
-  "automergeSchedule": ["* 3-4 * * *"],
-  "rebaseWhen": "automerging",
+  "automergeSchedule": ["at any time"],
+  "rebaseWhen": "auto",
   "prHourlyLimit": 6,
   "prConcurrentLimit": 12,
   "branchConcurrentLimit": 16,
