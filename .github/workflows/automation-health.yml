@@ -16,7 +16,8 @@ permissions:
   issues: write
 
 concurrency:
-  group: automation-health-${{ github.event.workflow_run.name || 'scheduled' }}
+  # The watchdog manages the primary workflow's incident, so it shares that group.
+  group: automation-health-${{ github.event.workflow_run.name || 'Build and Push Docker Image' }}
   cancel-in-progress: false
 
 jobs:
@@ -53,10 +54,15 @@ jobs:
             state="$(jq -r '.workflow_runs[0].status' <<< "$latest")"
             WORKFLOW_CONCLUSION="$(jq -r '.workflow_runs[0].conclusion // "pending"' <<< "$latest")"
             if [[ "$state" != completed ]]; then
-              started="$(date -u -d "$(jq -r '.workflow_runs[0].created_at' <<< "$latest")" +%s)"
+              # run_started_at resets on a re-run; created_at would flag re-runs as stalled.
+              started="$(date -u -d "$(jq -r '.workflow_runs[0].run_started_at' <<< "$latest")" +%s)"
               age=$(( $(date -u +%s) - started ))
               (( age >= 3600 )) || exit 0
               WORKFLOW_CONCLUSION="stalled for $((age / 60)) minutes"
+            elif [[ "$WORKFLOW_CONCLUSION" != success ]]; then
+              # Completed failures are reported by workflow_run. Repeating them here
+              # would reopen a manually closed incident every hour.
+              exit 0
             fi
           fi
 
