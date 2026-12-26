@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+set -eu
+
+cd "$(dirname "$0")/.."
+for directory in .agent .agents .agents/skills .agents/skills/engineering-workflow .codex .codex/agents; do
+    if [ -L "$directory" ]; then
+        printf 'Unexpected harness symlink %s\n' "$directory" >&2
+        exit 1
+    fi
+done
+for file in AGENTS.md .agent/agentctl .agent/config.json .agent/managed.json \
+    .agents/skills/engineering-workflow/SKILL.md \
+    .codex/agents/harness-explorer.toml .codex/agents/harness-worker.toml \
+    .codex/agents/harness-verifier.toml .codex/agents/harness-reviewer.toml \
+    .codex/agents/harness-critical-implementer.toml .codex/agents/harness-deep-reviewer.toml \
+    .codex/agents/harness-architect.toml; do
+    if [ ! -f "$file" ] || [ -L "$file" ]; then
+        printf 'Missing or invalid harness file %s\n' "$file" >&2
+        exit 1
+    fi
+done
+if [ -s AGENTS.override.md ]; then
+    printf 'AGENTS.override.md takes precedence over the installed workflow\n' >&2
+    exit 1
+fi
+
+python3 .agent/agentctl audit
+exec python3 .agent/agentctl doctor quick
