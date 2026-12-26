@@ -1,0 +1,20 @@
+{
+  "blocks": {
+    "AGENTS.md": "a28063f591a0cea20cdccec0c87a0f32e3af15b5458a39708d001699936635eb"
+  },
+  "files": {
+    ".agent/agentctl": "ac0e6af4581b4ca591ecdffd4bb099a9159c57626250ec306733d57d4c8ab63f",
+    ".agent/bootstrap": "8b8eba84703b15c0646f950fca8e159052c8b3c9aff9b3842b6e638fa3c2031c",
+    ".agent/config.json": "ccda640bd837f57117879ce82abcc990b3bc5669ff44adfbc434860ceda4a885",
+    ".agents/skills/engineering-workflow/SKILL.md": "a30b0c7991107caead7d07dadf28c5301edf7ad0d26f79c498c670c38e9dc206",
+    ".codex/agents/harness-architect.toml": "57b565548649bd1d6a7e9f5ec61f4519db69d202fe58b6ef3198de30b1d4b6b0",
+    ".codex/agents/harness-critical-implementer.toml": "5e9a4f29f6db122234c8de0781a3a29e93805ce7e04d4da917d918bd983a6127",
+    ".codex/agents/harness-deep-reviewer.toml": "927064463eef269bf964e2e2bf213101d1b27863b0472e8ab9e3f3524f9f81ef",
+    ".codex/agents/harness-explorer.toml": "e210927f287c5cb249003cda44c5abffae718589830fd3687974c3713c06d36d",
+    ".codex/agents/harness-reviewer.toml": "0ed885ddd616d6388716a96a1b8ac6b85877dfded64096587356adbad9f6cd08",
+    ".codex/agents/harness-verifier.toml": "1874d8d7669c29053175e639c0c3e2d1472fa7cf19d8d22aa535f85e792af6bd",
+    ".codex/agents/harness-worker.toml": "0e3772279892e2a66feaefaeea53030a402fb99bcae100d690e5d3900785538e"
+  },
+  "profile": "traefik-dns-sync",
+  "version": 1
+}

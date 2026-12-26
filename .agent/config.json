@@ -1,0 +1,39 @@
+{
+  "critical_paths": [
+    "AGENTS.md",
+    ".agent/**",
+    ".agents/**",
+    ".codex/**",
+    ".github/workflows/**",
+    "sync.py",
+    "Dockerfile",
+    "requirements.txt"
+  ],
+  "full": [
+    [
+      "python3",
+      "-B",
+      "-c",
+      "import sys\nimport unittest\n\npattern = sys.argv[1]\nsuite = unittest.defaultTestLoader.discover('tests', pattern)\nif not suite.countTestCases():\n    raise SystemExit(f'No tests discovered for {pattern}')\nresult = unittest.TextTestRunner(verbosity=1).run(suite)\nif result.testsRun <= len(result.skipped):\n    raise SystemExit(f'No tests ran for {pattern}')\nraise SystemExit(0 if result.wasSuccessful() else 1)",
+      "test_sync.py"
+    ]
+  ],
+  "notes": "Use Python 3.11 and install requirements.txt for full. Tests mock DNS and Redis interactions. For integration use only disposable Redis as in docker.yml. Calling sync.py can mutate Cloudflare and is outside validation.",
+  "project": "traefik-dns-sync",
+  "quick": [
+    [
+      "python3",
+      "-B",
+      "-c",
+      "import ast\nimport sys\nfrom pathlib import Path\npaths = sorted({path for root in sys.argv[1:] for path in Path(root).rglob('*.py') if path.is_file() and not path.is_symlink()})\nif not paths:\n    raise SystemExit('No Python sources found')\nfor path in paths:\n    try:\n        ast.parse(path.read_bytes(), filename=str(path))\n    except (OSError, SyntaxError, ValueError):\n        raise SystemExit(f'Python syntax or read failure: {path}') from None\nprint(f'Python syntax checked for {len(paths)} files')",
+      "tests"
+    ],
+    [
+      "python3",
+      "-B",
+      "-c",
+      "import ast\nfrom pathlib import Path\npath = Path('sync.py')\nast.parse(path.read_bytes(), filename=path.name)\nprint('sync.py syntax checked')"
+    ]
+  ],
+  "version": 1
+}
