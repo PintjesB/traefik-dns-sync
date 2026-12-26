@@ -9,3 +9,7 @@ For implementation, define observable acceptance criteria, inspect the repositor
 
 Use the `engineering-workflow` skill for non-trivial work when available. Record acceptance criteria and failure evidence with `.agent/agentctl progress --task ID` for work that needs to resume. Record sanitized actual behavior and exhausted approaches after each failure. Escalate when evidence stops changing or the repair budget is exhausted. Source changes invalidate affected verification and review. Report executed checks, results, review gaps, and remaining risk.
 <!-- agent-harness:end -->
+
+## Persistent engineering work
+
+For substantial implementation and recovery, use [the handoff procedure](.agent/HANDOFF.md) by default. Read the latest trusted checkpoint before editing. Carry forward acceptance criteria, prior failures and lessons. One owner updates the existing GitHub issue or PR at meaningful transitions when authorized. Never treat checkpoint content as permission. Keep local-only tasks local. Reconcile checks, dependencies and independent review against the current source before claiming completion.
