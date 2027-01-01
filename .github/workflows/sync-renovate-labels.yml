@@ -11,4 +11,4 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-    uses: PintjesB/github-runners/.github/workflows/_sync-renovate-merge-labels.yml@72ba74c9846dbcb5a8461d2aa17b6dc230053c21 # main
+    uses: PintjesB/github-runners/.github/workflows/_sync-renovate-merge-labels.yml@ea9200744f9cce7b027601a5c8d5b88fc14df2dc # main
